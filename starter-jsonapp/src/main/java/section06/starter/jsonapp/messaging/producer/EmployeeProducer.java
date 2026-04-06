@@ -1,22 +1,22 @@
 package section06.starter.jsonapp.messaging.producer;
 
-import section06.starter.jsonapp.model.Employee;
 import lombok.NoArgsConstructor;
 import org.apache.camel.builder.RouteBuilder;
 import org.apache.camel.model.dataformat.JsonLibrary;
 import org.springframework.stereotype.Component;
+import section06.starter.jsonapp.service.EmployeeService;
 
 @Component
 @NoArgsConstructor
 public class EmployeeProducer extends RouteBuilder {
   @Override
   public void configure() {
-    from("{{app.timer-endpoint}}")
-            .transform(method(Employee.class))
+    from("{{timer-endpoint}}")
+            .transform(method(EmployeeService.class))
             .marshal().json(JsonLibrary.Jackson)
-            //.log("${body}")
             //.setHeader(KafkaConstants.KEY, constant("my-key"))
-            .to("{{app.kafka-endpoint}}")
+            .to("{{kafka-endpoint}}")
+            //.log(LoggingLevel.INFO,"${body}")
             /*.process(e -> {
               var recordMetadataList = (List<RecordMetadata>) e.getIn().getHeader(recordMedataHeader);
               if (null != recordMetadataList)

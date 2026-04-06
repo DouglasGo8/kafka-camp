@@ -1,7 +1,6 @@
 # Camel
 camel:
   springboot:
-    name: Section06StarterApp
     main-run-controller: true
   thread-pool:
     config:
@@ -13,8 +12,10 @@ camel:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       group-id: starter-group
-      consumers-count: 3
+      consumers-count: 3 # three partitions
       # auto-offset-reset: latest # default
+  main:
+    name: Section06StarterApp
 
 # Spring
 spring:
@@ -29,13 +30,11 @@ management:
         include: info,health,camelroutes
   endpoint:
     health:
-      enabled: true
+      access: read_only
     camelroutes:
-      enabled: true
       read-only: true
-
+      access: READ_ONLY
 
 # App
-app:
-  timer-endpoint: timer://starterAppTimer?period=10s&fixedRate=true
-  kafka-endpoint: kafka:t-hello
+timer-endpoint: timer://starterAppTimer?period=10s&fixedRate=true
+kafka-endpoint: kafka:t-hello

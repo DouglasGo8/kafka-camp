@@ -10,7 +10,6 @@
 
   <groupId>section07.message.filter</groupId>
   <artifactId>message-filter</artifactId>
-  <version>1.0.0</version>
 
   <name>Kafka Camp :: Fulls Coverage :: Starter :: Message Filter</name>
 

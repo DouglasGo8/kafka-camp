@@ -3,9 +3,9 @@ spring:
     web-application-type: none
 #
 camel:
-  springboot:
-    name: Section07ConsumerGroupsApp
-    main-run-controller: true # for long-running process
+  main:
+    name: Module07ConsumerGroupsApp
+    run-controller: true # for long-running process
   thread-pool:
     config:
       pool-size: 3
@@ -20,12 +20,14 @@ camel:
       enable-idempotence: true
       producer-batch-size: 32768
       brokers: localhost:9092
-      #key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
       #value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       #group-id: cg-dashboard #cg-notification
-      consumers-count: 3
+      #consumers-count: 2
       #metadata-max-age-ms: 180000
+      #auto-commit-enable: true # same ack-mode
+
 
 management:
   endpoints:
@@ -34,15 +36,14 @@ management:
         include: info,health,camelroutes
   endpoint:
     health:
-      enabled: true
+      access: unrestricted
     camelroutes:
       read-only: true
-      enabled: true
+      access: unrestricted
 
 # App
-app:
-  timer-endpoint: timer://consumerGroupsTimer?period=10s&fixedRate=true
-  kafka-endpoint: kafka:t-commodity
-  #
-  kafka-endpoint-consumer-cgdash: kafka:t-commodity?groupId=cg-dashboard
-  kafka-endpoint-consumer-cgnoti: kafka:t-commodity?groupId=cg-notification
+timer-endpoint: timer://consumerGroupsTimer?period=10s&fixedRate=true
+kafka-endpoint: kafka:t-commodity&additionalProperties
+#
+kafka-endpoint-consumer-cgdash: kafka:t-commodity?groupId=cg-dashboard
+kafka-endpoint-consumer-cgnoti: kafka:t-commodity?groupId=cg-notification

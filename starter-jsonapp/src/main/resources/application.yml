@@ -1,11 +1,15 @@
 spring:
   main:
     web-application-type: none
+  jackson:
+    serialization:
+      indent-output: true
 #
 camel:
-  springboot:
-    name: Section06StarterJsonApp
-    main-run-controller: true
+  main:
+    name: Section09UsingJsonApp
+    run-controller: true
+
   thread-pool:
     config:
       pool-size: 3
@@ -16,13 +20,13 @@ camel:
       linger-ms: 20
       retries: 2147483647
       compression-codec: snappy
+      # producer
       request-required-acks: -1
       enable-idempotence: true
       producer-batch-size: 32768
       brokers: localhost:9092
-      #key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      #value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+
 
 management:
   endpoints:
@@ -31,12 +35,11 @@ management:
         include: info,health,camelroutes
   endpoint:
     health:
-      enabled: true
+      access: read_only
     camelroutes:
       read-only: true
-      enabled: true
+      access: read_only
 
 # App
-app:
-  timer-endpoint: timer://starterJsonAppTimer?period=10s&fixedRate=true
-  kafka-endpoint: kafka:t-employee
+timer-endpoint: timer://starterJsonAppTimer?period=10s&fixedRate=true
+kafka-endpoint: kafka:t-employee

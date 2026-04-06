@@ -11,7 +11,7 @@ public class ConsumerMessage extends RouteBuilder {
   @Override
   public void configure() {
 
-    from("{{app.kafka-endpoint}}")
+    from("{{kafka-endpoint}}")
       .log("Message received from Kafka : ${body}-${threadName}")
       .log("    on the topic ${headers[kafka.TOPIC]}")
       .log("    on the partition ${headers[kafka.PARTITION]}")

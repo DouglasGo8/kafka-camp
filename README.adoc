@@ -88,7 +88,7 @@ class KafkaConsumer {
 ----
 
 .Re-Balancing Topic
-[source, bash]
+[source,bash]
 ----
 kafka-topic.sh --bostrap-server localhost:9092 --alter --topic XXX --partition 2
 ----
@@ -102,3 +102,17 @@ class MyGlobalException implements ConsumerAwareListenerErrorHandler {
   }
 }
 ----
+
+=== Producer Acknowledgment (Ack)
+
+Producer can choose to receive **_acknowledgement (ack)_** of data writes:
+
+- ack 0: producer will not wait for acknowledgement (possible data loss)
+
+- ack 1: producer will wait for leader acknowledgement (limited data loss)
+
+- ack -1/all: producer will wait for (leader + replicas) acknowledgement (no data loss)
+
+=== Rebalance
+
+Rebalance can be achieved in three distinct ways: Eager Group -> range, round-robin, sticky (consumers period stop, more consumers more time to rebalancing) Cooperative Group -> cooperative-sticky

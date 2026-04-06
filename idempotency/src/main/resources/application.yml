@@ -3,9 +3,9 @@ spring:
     web-application-type: none
 #
 camel:
-  springboot:
-    name: Section07IdempotencyApp
-    main-run-controller: true # for long-running process
+  main:
+    name: Section09IdempotencyApp
+    run-controller: true # for long-running process
   thread-pool:
     config:
       pool-size: 3
@@ -17,7 +17,6 @@ camel:
       retries: 2147483647
       compression-codec: snappy
       request-required-acks: -1
-      enable-idempotence: true
       producer-batch-size: 32768
       brokers: localhost:9092
       #key-serializer: org.apache.kafka.common.serialization.StringSerializer
@@ -26,6 +25,25 @@ camel:
       #group-id: cg-dashboard #cg-notification
       consumers-count: 3
       #metadata-max-age-ms: 180000
+      max-in-flight-request: 5 # default
+      # The original Sample - Section09 :: Udemy Course, the instructor uses Caffeine to
+      # ensure that the consumer only got one message based on Key Cache presence, but
+      # Apache Camel native ensures that once the enable-idempotence prop is activated, the own
+      # framework will ensure that exactly one copy of each message is written in the stream as
+      # documentated based on official framework doc
+      #
+      # https://camel.apache.org/components/4.18.x/kafka-component.html#_component_option_enableIdempotence
+      #
+      # When set to 'true', the producer will ensure that exactly one copy of each message is written in the stream.
+      # If 'false', producer retries due to broker failures, etc.,
+      # may write duplicates of the retried message in the stream. Note that enabling idempotence requires
+      # max.in.flight.requests.per.connection to be less than or equal to 5
+      # (with message ordering preserved for any allowable value), retries to be greater than 0, and acks
+      # must be 'all'. Idempotence is enabled by default if no conflicting configurations are set.
+      # If conflicting configurations are set and idempotence is not explicitly enabled, idempotence is disabled.
+      # If idempotence is explicitly enabled and conflicting configurations are set, a ConfigException is thrown.
+      #
+      enable-idempotence: true
 
 management:
   endpoints:
@@ -34,10 +52,10 @@ management:
         include: info,health,camelroutes
   endpoint:
     health:
-      enabled: true
+      access: read_only
     camelroutes:
       read-only: true
-      enabled: true
+      access: READ_ONLY
 
 # App
 app:

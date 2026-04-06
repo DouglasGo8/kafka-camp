@@ -1,11 +1,15 @@
 spring:
   main:
     web-application-type: none
+logging:
+  level:
+    root: info
 #
+
 camel:
-  springboot:
-    name: Section07ConsumerGroupsApp
-    main-run-controller: true # for long-running process
+  main:
+    name: Section09MessageFilter
+    run-controller: true # for long-running process
   thread-pool:
     config:
       pool-size: 3
@@ -24,7 +28,7 @@ camel:
       #value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       #value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
       #group-id: cg-dashboard #cg-notification
-      consumers-count: 3
+      #consumers-count: 3
       #metadata-max-age-ms: 180000
 
 management:
