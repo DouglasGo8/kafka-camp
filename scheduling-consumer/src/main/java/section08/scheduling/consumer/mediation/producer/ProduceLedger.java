@@ -20,11 +20,13 @@ public class ProduceLedger extends RouteBuilder {
             .log(LoggingLevel.INFO, "${body}")
             .end(); //.log("${body}")
 
+    // Each 10s using Cron
     from("cron://schedulerConsumersStartGroup?schedule=*/10+*+*+?+*+*").routeId("PeriodicConsumerStartRouter")
             .log(LoggingLevel.INFO, "Kafka Topic Consumer will be started...")
             .to("controlbus:route?routeId=SchedulerConsumerTimerRouter&action=start")
             .end();
 
+    // Each 30s after initial 10s period
     from("cron://schedulerConsumersStopGroup?schedule=10/30+*+*+?+*+*").routeId("PeriodicConsumerStopRouter")
             .log(LoggingLevel.INFO, "Kafka Topic Consumer will be stoped...")
             .to("controlbus:route?routeId=SchedulerConsumerTimerRouter&action=stop")

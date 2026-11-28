@@ -3,9 +3,9 @@ spring:
     web-application-type: none
 #
 camel:
-  springboot:
-    name: Section08SchedulingConsumers
+  main:
     main-run-controller: true # for long-running process
+    name: KafkaCampSchedulingConsumers
   thread-pool:
     config:
       pool-size: 3

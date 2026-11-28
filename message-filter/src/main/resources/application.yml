@@ -8,7 +8,7 @@ logging:
 
 camel:
   main:
-    name: Section09MessageFilter
+    name: KafkaCampMessageFilter
     run-controller: true # for long-running process
   thread-pool:
     config:

@@ -4,7 +4,7 @@ spring:
 #
 camel:
   springboot:
-    name: Section08HandlingExceptions
+    name: KafkaCampHandlingExceptions
     main-run-controller: true # for long-running process
   thread-pool:
     config:

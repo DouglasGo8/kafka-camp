@@ -8,10 +8,9 @@
     <version>1.0.0</version>
   </parent>
 
-  <groupId>section07.rebalance.app</groupId>
+  <groupId>kafka.camp.rebalance.app</groupId>
   <artifactId>rebalance</artifactId>
-  <version>1.0.0</version>
 
-  <name>Kafka Camp :: Fulls Coverage :: Starter :: Rebalance Topic</name>
+  <name>Kafka Camp :: Rebalance Topic</name>
 
 </project>

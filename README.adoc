@@ -1,6 +1,6 @@
 = Kafka Camp Complete Coverage
 
-NOTE: This camp uses Spring Boot 3.x and Apache Camel 4.x LTS, & all µServices will be exposed by Camel REST
+NOTE: This camp uses Spring Boot 4.x and Apache Camel 4.x LTS, & all µServices will be exposed by Camel REST
 
 == Links
 

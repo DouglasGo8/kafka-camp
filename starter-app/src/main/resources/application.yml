@@ -1,7 +1,8 @@
 # Camel
 camel:
-  springboot:
-    main-run-controller: true
+  main:
+    run-controller: true # for long-running process
+    name: KafkaCampStarterApp
   thread-pool:
     config:
       pool-size: 3
@@ -14,8 +15,6 @@ camel:
       group-id: starter-group
       consumers-count: 3 # three partitions
       # auto-offset-reset: latest # default
-  main:
-    name: Section06StarterApp
 
 # Spring
 spring:

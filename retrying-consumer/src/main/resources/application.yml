@@ -3,9 +3,9 @@ spring:
     web-application-type: none
 #
 camel:
-  springboot:
-    name: Section08RetryingConsumer
-    main-run-controller: true # for long-running process
+  main:
+    run-controller: true # for long-running process
+    name: KafkaCampRetryingConsumer
   thread-pool:
     config:
       pool-size: 3

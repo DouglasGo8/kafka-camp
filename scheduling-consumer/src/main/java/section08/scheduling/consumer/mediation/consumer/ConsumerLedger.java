@@ -14,7 +14,8 @@ public class ConsumerLedger extends RouteBuilder {
   public void configure() {
 
 
-    from("timer://mySchedulingConsumer?fixedRate=true&period=5s").autoStartup(false).routeId("SchedulerConsumerTimerRouter")
+    from("timer://mySchedulingConsumer?fixedRate=true&period=5s").routeId("SchedulerConsumerTimerRouter")
+            .autoStartup(false)
             .transform(constant("Hi, Consuming a Kafka Topic..."))
             .log(LoggingLevel.INFO, "${body}")
             .end();

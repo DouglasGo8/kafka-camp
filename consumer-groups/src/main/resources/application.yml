@@ -4,7 +4,7 @@ spring:
 #
 camel:
   main:
-    name: Module07ConsumerGroupsApp
+    name: KafkaCampConsumerGroupsApp
     run-controller: true # for long-running process
   thread-pool:
     config:

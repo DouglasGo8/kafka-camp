@@ -1,32 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
-
   <groupId>com.udemy.trainning.kafka.camp</groupId>
   <artifactId>kafka-camp</artifactId>
   <version>1.0.0</version>
   <packaging>pom</packaging>
   <name>Kafka Camp :: Fulls Coverage</name>
-
   <properties>
     <jdk.version>25</jdk.version>
     <skipTests>true</skipTests>
     <invoker>${skipTests}</invoker>
-    <!-- Camel LTSv -->
+    <!-- Camel LTS
     <camel.version>4.18.1</camel.version>
     <spring.boot-version>3.5.13</spring.boot-version>
+     -->
+    <camel.version>4.22.3</camel.version>
+    <spring.boot-version>4.1.3</spring.boot-version>
     <!-- Maven -->
-    <maven-release-plugin-version>3.1.1</maven-release-plugin-version>
-    <maven-invoker-plugin-version>3.9.0</maven-invoker-plugin-version>
-    <maven-surefire-plugin-version>3.5.3</maven-surefire-plugin-version>
-    <maven-failsafe-plugin-version>3.5.3</maven-failsafe-plugin-version>
-    <maven-compiler-plugin-version>3.14.0</maven-compiler-plugin-version>
+    <maven-invoker-plugin-version>3.10.1</maven-invoker-plugin-version>
+    <maven-surefire-plugin-version>3.6.1</maven-surefire-plugin-version>
+    <maven-failsafe-plugin-version>3.6.1</maven-failsafe-plugin-version>
+    <maven-compiler-plugin-version>3.16.0</maven-compiler-plugin-version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
   </properties>
-
   <!-- BOM -->
   <dependencyManagement>
     <dependencies>
@@ -38,7 +36,7 @@
         <type>pom</type>
         <scope>import</scope>
       </dependency>
-      <!-- Camel BOM -->
+      <!-- Camel Spring BOM -->
       <dependency>
         <groupId>org.apache.camel.springboot</groupId>
         <artifactId>camel-spring-boot-bom</artifactId>
@@ -48,7 +46,6 @@
       </dependency>
     </dependencies>
   </dependencyManagement>
-
   <dependencies>
     <!-- Camel Common -->
     <dependency>
@@ -72,10 +69,7 @@
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-actuator</artifactId>
     </dependency>
-    <dependency>
-      <groupId>org.springframework.kafka</groupId>
-      <artifactId>spring-kafka</artifactId>
-    </dependency>
+
     <!-- Log -->
     <dependency>
       <groupId>ch.qos.logback</groupId>
@@ -95,101 +89,109 @@
       <optional>true</optional>
     </dependency>
     <!-- Test -->
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <scope>test</scope>
-    </dependency>
+
     <dependency>
       <groupId>org.apache.camel</groupId>
-      <artifactId>camel-test-spring-junit5</artifactId>
+      <artifactId>camel-test-spring-junit6</artifactId>
       <scope>test</scope>
     </dependency>
   </dependencies>
   <build>
-    <plugins>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>${maven-surefire-plugin-version}</version>
-        <!--
-        <executions>
-          <execution>
-            <id>default-test</id>
-            <phase>none</phase>
-          </execution>
-        </executions>
-        -->
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-invoker-plugin</artifactId>
-        <version>${maven-invoker-plugin-version}</version>
-        <configuration>
-          <skipInstallation>${invoker.skip}</skipInstallation>
-          <skipInvocation>${invoker.skip}</skipInvocation>
-          <mavenOpts>-Xmx64m -XshowSettings</mavenOpts>
-          <showVersion>true</showVersion>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-failsafe-plugin</artifactId>
-        <version>${maven-failsafe-plugin-version}</version>
-        <configuration>
-          <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
-          <failIfNoTests>false</failIfNoTests>
-          <skipITs>true</skipITs>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.apache.maven.plugins</groupId>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <version>${maven-compiler-plugin-version}</version>
-        <configuration>
-          <maxmem>128M</maxmem>
-          <release>${jdk.version}</release>
-          <annotationProcessorPaths>
-            <path>
-              <groupId>org.projectlombok</groupId>
-              <artifactId>lombok</artifactId>
-            </path>
-          </annotationProcessorPaths>
-        </configuration>
-      </plugin>
-      <plugin>
-        <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-maven-plugin</artifactId>
-        <version>${spring.boot-version}</version>
-        <configuration>
-          <excludes>
-            <exclude>
-              <groupId>org.projectlombok</groupId>
-              <artifactId>lombok</artifactId>
-            </exclude>
-          </excludes>
-        </configuration>
-        <executions>
-          <execution>
-            <goals>
-              <goal>repackage</goal>
-            </goals>
-          </execution>
-        </executions>
-      </plugin>
-    </plugins>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>${maven-surefire-plugin-version}</version>
+          <!--
+          <executions>
+            <execution>
+              <id>default-test</id>
+              <phase>none</phase>
+            </execution>
+          </executions>
+          -->
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-invoker-plugin</artifactId>
+          <version>${maven-invoker-plugin-version}</version>
+          <configuration>
+            <skipInstallation>${invoker.skip}</skipInstallation>
+            <skipInvocation>${invoker.skip}</skipInvocation>
+            <mavenOpts>-Xmx64m -XshowSettings</mavenOpts>
+            <showVersion>true</showVersion>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <version>${maven-failsafe-plugin-version}</version>
+          <configuration>
+            <failIfNoSpecifiedTests>false</failIfNoSpecifiedTests>
+            <failIfNoTests>false</failIfNoTests>
+            <skipITs>true</skipITs>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>${maven-compiler-plugin-version}</version>
+          <executions>
+            <execution>
+              <id>default-compile</id>
+              <phase>compile</phase>
+              <goals>
+                <goal>compile</goal>
+              </goals>
+              <configuration>
+                <annotationProcessorPaths>
+                  <path>
+                    <groupId>org.projectlombok</groupId>
+                    <artifactId>lombok</artifactId>
+                  </path>
+                </annotationProcessorPaths>
+              </configuration>
+            </execution>
+            <execution>
+              <id>default-testCompile</id>
+              <phase>test-compile</phase>
+              <goals>
+                <goal>testCompile</goal>
+              </goals>
+              <configuration>
+                <annotationProcessorPaths>
+                  <path>
+                    <groupId>org.projectlombok</groupId>
+                    <artifactId>lombok</artifactId>
+                  </path>
+                </annotationProcessorPaths>
+              </configuration>
+            </execution>
+          </executions>
+          <configuration>
+            <maxmem>64M</maxmem>
+            <release>${jdk.version}</release>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
   </build>
   <!-- Modules -->
   <modules>
+    <module>rebalance</module>
+    <module>kafkain-msas</module>
+
+    <module>idempotency</module>
     <module>starter-app</module>
     <module>starter-jsonapp</module>
     <module>consumer-groups</module>
     <module>message-filter</module>
-    <module>idempotency</module>
-    <module>rebalance</module>
+
     <module>handling-exceptions</module>
     <module>retrying-consumer</module>
     <module>deadletter-topic</module>
     <module>scheduling-consumer</module>
+
   </modules>
 </project>

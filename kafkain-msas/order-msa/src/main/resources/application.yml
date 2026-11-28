@@ -1,0 +1,23 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+
+camel:
+  main:
+    name: OrderMsaApp
+
+management:
+  endpoint:
+    camelroutes:
+      enabled: true
+      read-only: true
+    health:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: info,health,camelroutes
+
+timer:
+  period: 2000

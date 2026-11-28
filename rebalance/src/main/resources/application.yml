@@ -5,7 +5,7 @@ spring:
 camel:
   main:
     run-controller: true # for long-running process
-    name: Section09RebalanceApp
+    name: KafkaCampRebalanceApp
   thread-pool:
     config:
       pool-size: 3

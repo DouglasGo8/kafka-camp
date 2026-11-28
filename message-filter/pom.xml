@@ -8,10 +8,10 @@
     <version>1.0.0</version>
   </parent>
 
-  <groupId>section07.message.filter</groupId>
+  <groupId>kafka.camp.message.filter</groupId>
   <artifactId>message-filter</artifactId>
 
-  <name>Kafka Camp :: Fulls Coverage :: Starter :: Message Filter</name>
+  <name>Kafka Camp :: Message Filter</name>
 
 
 </project>

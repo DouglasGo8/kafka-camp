@@ -8,21 +8,22 @@
     <version>1.0.0</version>
   </parent>
 
-  <groupId>section08.scheduling.consumer</groupId>
+  <groupId>kafka.camp.scheduling.consumer</groupId>
   <artifactId>scheduling-consumer</artifactId>
-  <version>1.0</version>
 
-  <name>Kafka Camp :: Fulls Coverage :: Starter :: Scheduling Consumers</name>
+  <name>Kafka Camp :: Scheduling Consumers</name>
 
   <dependencies>
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-cron-starter</artifactId>
     </dependency>
+    <!--
     <dependency>
       <groupId>org.apache.camel.springboot</groupId>
       <artifactId>camel-controlbus-starter</artifactId>
     </dependency>
+    -->
   </dependencies>
 
 </project>

@@ -7,8 +7,8 @@ spring:
 #
 camel:
   main:
-    name: Section09UsingJsonApp
-    run-controller: true
+    run-controller: true # for long-running process
+    name: KafkaCampJsonApp
 
   thread-pool:
     config:
